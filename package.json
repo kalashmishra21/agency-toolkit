@@ -1,0 +1,46 @@
+{
+  "name": "agency-toolkit",
+  "private": true,
+  "scripts": {
+    "test": "node --env-file=.env node_modules/vitest/vitest.mjs run",
+    "test:algorithms": "vitest run problem-1 problem-2",
+    "test:api": "node --env-file=.env node_modules/vitest/vitest.mjs run problem-4/server",
+    "typecheck": "tsc --noEmit && tsc -p problem-4/server/tsconfig.json && tsc -p problem-4/web/tsconfig.json",
+    "dev:api": "node --env-file=.env --import tsx problem-4/server/src/index.ts",
+    "dev:web": "vite problem-4/web --host 127.0.0.1",
+    "build": "vite build problem-4/web",
+    "db:generate": "node --env-file=.env node_modules/prisma/build/index.js generate --config problem-4/server/prisma.config.ts",
+    "db:migrate": "node --env-file=.env node_modules/prisma/build/index.js migrate deploy --config problem-4/server/prisma.config.ts",
+    "db:seed": "node --env-file=.env --import tsx problem-4/server/src/seed.ts",
+    "db:benchmark": "node --env-file=.env --import tsx problem-4/server/src/benchmark.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
+  }
+}

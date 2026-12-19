@@ -1,0 +1,57 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+}
+model Agency {
+ id Int @id @default(autoincrement())
+ name String
+ users User[]
+ clients Client[]
+}
+model User {
+ id Int @id @default(autoincrement())
+ email String @unique
+ passwordHash String
+ agencyId Int
+ agency Agency @relation(fields:[agencyId],references:[id])
+ sessions Session[]
+}
+model Session {
+ tokenHash String @id
+ userId Int
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ expiresAt DateTime
+ @@index([expiresAt])
+}
+model Client {
+ id Int @id @default(autoincrement())
+ agencyId Int
+ agency Agency @relation(fields:[agencyId],references:[id])
+ name String
+ status String @default("active")
+ archived Boolean @default(false)
+ tasks Task[]
+ @@index([agencyId,archived,id])
+ @@index([name(ops: raw("gin_trgm_ops"))], type: Gin)
+}
+model Task {
+ id Int @id @default(autoincrement())
+ clientId Int
+ client Client @relation(fields:[clientId],references:[id],onDelete:Cascade)
+ title String
+ dueDate DateTime @db.Date
+ status String @default("todo")
+ dependencies Dependency[] @relation("Dependent")
+ dependents Dependency[] @relation("Prerequisite")
+ @@index([clientId,id])
+}
+model Dependency {
+ taskId Int
+ prerequisiteId Int
+ task Task @relation("Dependent",fields:[taskId],references:[id],onDelete:Cascade)
+ prerequisite Task @relation("Prerequisite",fields:[prerequisiteId],references:[id],onDelete:Cascade)
+ @@id([taskId,prerequisiteId])
+ @@index([prerequisiteId])
+}
